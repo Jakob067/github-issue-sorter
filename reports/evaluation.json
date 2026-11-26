@@ -1,0 +1,1088 @@
+{
+  "dataset_sha256": "985a24c8013583c75531c88f9941b38e4cbb22f51b6863ddb1904026802543fa",
+  "split_rule": {
+    "train": "created_at < 2024-07-01",
+    "validation": "2024-07-01 <= created_at < 2025-01-01",
+    "test": "created_at >= 2025-01-01"
+  },
+  "split_counts": {
+    "train": {
+      "Bug": 540,
+      "Feature Request": 540,
+      "Question": 540
+    },
+    "validation": {
+      "Bug": 180,
+      "Feature Request": 180,
+      "Question": 180
+    },
+    "test": {
+      "Bug": 180,
+      "Feature Request": 180,
+      "Question": 164
+    }
+  },
+  "split_periods": {
+    "train": [
+      "2023-01-01",
+      "2024-06-25"
+    ],
+    "validation": [
+      "2024-07-01",
+      "2024-12-21"
+    ],
+    "test": [
+      "2025-01-01",
+      "2025-06-30"
+    ]
+  },
+  "selected_variant": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "C": 4.0
+  },
+  "variant_results": [
+    {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "C": 1.0,
+      "validation_macro_f1": 0.7356
+    },
+    {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "C": 4.0,
+      "validation_macro_f1": 0.7228
+    },
+    {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "C": 1.0,
+      "validation_macro_f1": 0.7394
+    },
+    {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "C": 4.0,
+      "validation_macro_f1": 0.7452
+    }
+  ],
+  "fixed_parameters": {
+    "tfidf": {
+      "lowercase": true,
+      "strip_accents": "unicode",
+      "min_df": 2,
+      "max_df": 0.9,
+      "sublinear_tf": true
+    },
+    "logistic_regression": {
+      "max_iter": 2000,
+      "random_state": 42,
+      "solver": "lbfgs"
+    }
+  },
+  "baseline": {
+    "strategy": "always predict 'Bug', the most frequent class in train (on a tie scikit-learn takes the first in sorted order)",
+    "macro_f1": 0.1705,
+    "accuracy": 0.3435,
+    "per_class": {
+      "Bug": {
+        "precision": 0.3435,
+        "recall": 1.0,
+        "f1-score": 0.5114,
+        "support": 180
+      },
+      "Feature Request": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 180
+      },
+      "Question": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 164
+      }
+    },
+    "confusion_matrix": {
+      "rows": "true category",
+      "columns": "predicted category",
+      "order": [
+        "Bug",
+        "Feature Request",
+        "Question"
+      ],
+      "values": [
+        [
+          180,
+          0,
+          0
+        ],
+        [
+          180,
+          0,
+          0
+        ],
+        [
+          164,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "model": {
+    "macro_f1": 0.7616,
+    "accuracy": 0.7634,
+    "per_class": {
+      "Bug": {
+        "precision": 0.7572,
+        "recall": 0.7278,
+        "f1-score": 0.7422,
+        "support": 180
+      },
+      "Feature Request": {
+        "precision": 0.7537,
+        "recall": 0.85,
+        "f1-score": 0.799,
+        "support": 180
+      },
+      "Question": {
+        "precision": 0.7838,
+        "recall": 0.7073,
+        "f1-score": 0.7436,
+        "support": 164
+      }
+    },
+    "confusion_matrix": {
+      "rows": "true category",
+      "columns": "predicted category",
+      "order": [
+        "Bug",
+        "Feature Request",
+        "Question"
+      ],
+      "values": [
+        [
+          131,
+          23,
+          26
+        ],
+        [
+          21,
+          153,
+          6
+        ],
+        [
+          21,
+          27,
+          116
+        ]
+      ]
+    }
+  },
+  "model_reweighted_to_natural_mix": {
+    "natural_shares": {
+      "Bug": 0.606,
+      "Feature Request": 0.331,
+      "Question": 0.063
+    },
+    "estimated_precision": {
+      "Bug": 0.904,
+      "Feature Request": 0.762,
+      "Question": 0.311
+    },
+    "recall": {
+      "Bug": 0.728,
+      "Feature Request": 0.85,
+      "Question": 0.707
+    },
+    "estimated_macro_f1": 0.681
+  },
+  "near_duplicates": {
+    "threshold": 0.9,
+    "test_issues_with_near_duplicate_in_train": 0,
+    "examples": []
+  },
+  "misclassified_test_issues": [
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237144",
+      "title": "Unable to execute Python code with input function in VS Code in Python notebook",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.878
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237148",
+      "title": "Abnormal  CPU Usage, caused by none of extentions",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.446
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237171",
+      "title": "Duplicate ColorIdentifier strings in inlineChat.ts",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.533
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237172",
+      "title": "problem in function title",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.671
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237207",
+      "title": "Screen Flickering Issue",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.622
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237219",
+      "title": "\"deleteInsideWord\" also removes whitespace before it",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.444
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237221",
+      "title": "Change Vertical Scrollbar Track Color",
+      "true": "Feature Request",
+      "predicted": "Question",
+      "model_estimate": 0.47
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237223",
+      "title": "How Can I Change the Keybinding for Copilot and Restore VS Code's Autocomplete Shortcut?",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.491
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237303",
+      "title": "Issue with Large Files",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.76
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237304",
+      "title": "export vscode glob implementation library",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.362
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237307",
+      "title": "When pasting multiline text into a comment, it should keep all lines commented out",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.447
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237321",
+      "title": "Git blame: allow action to open commit on GH",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.509
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237345",
+      "title": "Git - remote name should be considered when checking out a branch",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.851
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237420",
+      "title": "Change UI to indicate when \"Quick Fix\" menu has actual fixes",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.403
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/237962",
+      "title": "I'm learning the source code, and then I need to make some changes to vscode, but I found that there are some directories that cannot use node.js",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.455
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/238324",
+      "title": "Extension Management by Project",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.863
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/238432",
+      "title": "display",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.362
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/238477",
+      "title": "Continuous re-open last tab",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.438
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/238517",
+      "title": "Stop VSCode from opening the same multiple time when navigating through the code when tabs/columns used",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.657
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239404",
+      "title": "disable terminal tab hover, unusable in portrait mode monitor",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.614
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239418",
+      "title": "The statement swapped if i select a RTL word bu Ctrl + F",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.414
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239425",
+      "title": "Terminal suggest: Do not use fig specs for pwsh aliases",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.504
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239434",
+      "title": "Uninstalling extension does not work",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.535
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239448",
+      "title": "vscode 1.94 1.95 1.96 (for me at least) will do a \"save as\" to already existing file without issuing any warning first.",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.462
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239526",
+      "title": "Turn off NES in REPL/IW",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.593
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239559",
+      "title": "The latest Insider build breaks Language Input Method applications (like Unikey)",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.623
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239563",
+      "title": "Viewport width not scaling with fonts besides Menlo",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.38
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239574",
+      "title": "Node request service has no support for time out",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.439
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239579",
+      "title": "Enable mandatory signature verification in Linux",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.415
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239626",
+      "title": "Multiple Linux VNC sessions VS code does not open individual sessions",
+      "true": "Feature Request",
+      "predicted": "Question",
+      "model_estimate": 0.621
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239704",
+      "title": "Hover should scroll when copying with mouse and going out of hover widget",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.664
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239773",
+      "title": "Unable to use the `type` command in the terminal",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.539
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239844",
+      "title": "New update svg preview feature makes editting svg files harder than it used to be",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.78
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239889",
+      "title": "Can't disable nor toggle built-in SVG preview",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.47
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/239909",
+      "title": "[FR] Allow switching off of SVG preview",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.887
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/240311",
+      "title": "help",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.684
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/240313",
+      "title": "cant do assignments",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.543
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/240314",
+      "title": "cant do assignment on cengage",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.656
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242377",
+      "title": "Hover with custom `HTMLElement` sets a fixed height, cutting off contents",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.451
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/243124",
+      "title": "Menu desktop action for Czech language",
+      "true": "Feature Request",
+      "predicted": "Question",
+      "model_estimate": 0.483
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242393",
+      "title": "Sidebar does not empty when no views are present",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.58
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242420",
+      "title": "ssh config wrong when adding reverse proxy ssh",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.344
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242467",
+      "title": "Add --locate-shell-integration-path to code fig spec",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.512
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242475",
+      "title": "Merge Editor does not recognize ActiveEditorWriteableInSession setting until reopened",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.8
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242486",
+      "title": "node::inspector::TcpHolder::WriteRaw crash",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.423
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242489",
+      "title": "CLI `code` command to attach VS Code to a running container on a remote SSH host (Dev Containers over Remote - SSH in VS Code)",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.545
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242496",
+      "title": "Extra padding below Add Files button in Copilot Edits view",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.397
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242505",
+      "title": "SSH-Download Progress Bar",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.593
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242522",
+      "title": "we don't validate that aliases are executable for terminal suggestions",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.705
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242527",
+      "title": "Run All doesn't wait for the first cell to finish",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.536
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242528",
+      "title": "Strange decoration gap between cells",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.438
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242735",
+      "title": "SCM Graph - Allow branch merge in git graph",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.484
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242754",
+      "title": "SCM Graph - Open git graph in editor window",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.5
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/242950",
+      "title": "Provide ability to execute prompt from a file",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.907
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/243627",
+      "title": "How to Remove Configuration Data of Deleted Plugins in VSCode?",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.474
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/243869",
+      "title": "Packaging Error",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.593
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245240",
+      "title": "VS Code on MDB frequently freezes",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.56
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245302",
+      "title": "[Sticky Scroll] If a function consist of multiline arguments, sticky the function also multiline",
+      "true": "Feature Request",
+      "predicted": "Question",
+      "model_estimate": 0.518
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245339",
+      "title": "Diff doesn't recognize matching lines",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.665
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245579",
+      "title": "[scss] \"Follow link\" on `@use`/`@import` statements with absolute paths not working with node_modules.",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.47
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245595",
+      "title": "when not in screen reader mode, chat response accessibilty signal sound does not play",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.585
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245613",
+      "title": "Issues with PATH when multiple extensions contribute",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.643
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245619",
+      "title": "Mac Window doest not respond",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.718
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245624",
+      "title": "Testing workbench sorts filenames differently to explorer",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.7
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245648",
+      "title": "Please Update the Options of files.candidateGuessEncodings",
+      "true": "Feature Request",
+      "predicted": "Question",
+      "model_estimate": 0.429
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245862",
+      "title": "When using the command to cycle through completions, indicate if there are no alternatives",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.353
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245791",
+      "title": "Increase the limit of 2500 files in local indexing",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.47
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245875",
+      "title": "[Feature request] Copilot search in search editor",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.624
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/245904",
+      "title": "issue connecting to marketplace from ubuntu for vscode",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.596
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/246195",
+      "title": "Folder markers not as documented",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.37
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/246427",
+      "title": "Why do code panes expand to the MAX when you click on search results? There's no ability to turn this off.",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.537
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/246438",
+      "title": "Files aren't opened on last active pane with \"cmd+p\"",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.583
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/246592",
+      "title": "Different default keyboard shortcut for searching in code window and in terminal",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.591
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/246650",
+      "title": "History Feature",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.946
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/246713",
+      "title": "Hi,\n\nIn vs code, in workspace configuration we are able to link or add folders. How can we add files to any particular folder?",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.575
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/246778",
+      "title": "User Plugin-RestClient(such as httpYac or REST CLIENT) request 127.0.0.1 got 502 - Bad Gateway",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.356
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/247211",
+      "title": "Character \"⊗\" U+2297 displayed incorrectly with GPU acceleration",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.651
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/247936",
+      "title": "No option for commit --amend if working with detached HEAD",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.455
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/247947",
+      "title": "Browser inside VSCODe.",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.877
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/247974",
+      "title": "Cannot Open Folder Suffixed \".Template\" on macOS",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.41
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/247978",
+      "title": "I keep getting the same error.",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.472
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/247981",
+      "title": "Screenshot can include parts of VS Code",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.409
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/247999",
+      "title": "`\"editor.fontLigatures\"` should not apply to code lens (esp. when using a different font)",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.441
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248003",
+      "title": "Can't add Azure model",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.537
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248020",
+      "title": "Missing dependency: libX11-xcb",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.523
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248037",
+      "title": "Copilot Status menu should round to one decimal",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.506
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248060",
+      "title": "Minimap does not show current position",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.744
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/282793",
+      "title": "Cannot execute cmd commands in console",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.734
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248117",
+      "title": "Install dependencies failed",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.515
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248138",
+      "title": "Sync this extension / Apply extension to all profiles actions should also apply for packed extensions",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.483
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248140",
+      "title": "Call hierarchy not working reliably (Javascript)",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.611
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248146",
+      "title": "Vscode windows not reopening in correct linux workspaces",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.7
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248150",
+      "title": "Cannot save new jupyter notebboks",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.45
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248633",
+      "title": "Utilize empty space in terminal panel",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.442
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248640",
+      "title": "Cmd+i triggers inline chat AND activates voice chat",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.628
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/248879",
+      "title": "Add setting to disable line copy when no text is selected",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.85
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/249365",
+      "title": "Debugger running an old, uncalled method after code update",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.599
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/249768",
+      "title": "Powershell Snippets have no way to escape in a filepath",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.657
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/249866",
+      "title": "Release script for packaging vscode into inno setup installer",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.535
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250141",
+      "title": "Terminal Issues",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.522
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250197",
+      "title": "[Javascript Debugger] Breaks on exceptions thrown from builtin extensions when debugging VS Code extension",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.709
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250211",
+      "title": "Missing confirmation request row",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.449
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250244",
+      "title": "Files opened in VS Code do not appear in macOS “Recent Items” list (Finder / Apple Menu)",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.563
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250253",
+      "title": "Accessibility: Walkthrough Page Titles Violate \"1.3.1 Info and Relationships\" Requirement",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.535
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250254",
+      "title": "Toolsets not parsed in chat query",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.474
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250274",
+      "title": "Downloaded file will not open in when VS Code is already running",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.79
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250296",
+      "title": "Panel widths keep resizing when my monitor shuts off",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.351
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250313",
+      "title": "Word-wrap Alt-Z does not work with emojis.",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.662
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250376",
+      "title": "Should the search icon be flipped",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.787
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250408",
+      "title": "Tool / Toolset attachment pill is not clickable",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.447
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250417",
+      "title": "`languageModelToolSets.tools` description misleading",
+      "true": "Bug",
+      "predicted": "Feature Request",
+      "model_estimate": 0.517
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250427",
+      "title": "Fix with Chat vs Fix with Copilot",
+      "true": "Bug",
+      "predicted": "Question",
+      "model_estimate": 0.373
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250437",
+      "title": "Suggested context looks like attached context",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.644
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250495",
+      "title": "can't get content of MCP resource",
+      "true": "Feature Request",
+      "predicted": "Question",
+      "model_estimate": 0.438
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250613",
+      "title": "keyboard focus is going unnecessary to whole section: A11y_ Visual Studio Code Client_ Inline Suggestions _Trigger, review, and accept suggestions _Usable.",
+      "true": "Feature Request",
+      "predicted": "Bug",
+      "model_estimate": 0.569
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250703",
+      "title": "Terminal should be movable",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.586
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250719",
+      "title": "MCP: Support servers running within WSL",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.788
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/250733",
+      "title": "Entry Breakpoints",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.858
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/251263",
+      "title": "Support {workspaceFolder} Variable in .vscode/mcp.json Configuration",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.581
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/251319",
+      "title": "VSCODE inlin copilot chat ai  is IN THE WAY",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.887
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/251504",
+      "title": "Markdown previews should render links with spaces in the name",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.43
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/251978",
+      "title": "Cannot conect to stateless streamable http mcp server developed using C# SDK using VSCode mcp client",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.683
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/252812",
+      "title": "the extension init does not get run when run integration test with @vscode/test-electron",
+      "true": "Question",
+      "predicted": "Bug",
+      "model_estimate": 0.673
+    },
+    {
+      "url": "https://github.com/microsoft/vscode/issues/252815",
+      "title": "BUG: not enough space for displaying methods/props of object in autocomplete window",
+      "true": "Question",
+      "predicted": "Feature Request",
+      "model_estimate": 0.442
+    }
+  ]
+}

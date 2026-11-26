@@ -1,0 +1,193 @@
+{
+  "repository": "microsoft/vscode",
+  "label_to_category": {
+    "bug": "Bug",
+    "feature-request": "Feature Request",
+    "*question": "Question"
+  },
+  "query": {
+    "start_month": "2023-01",
+    "end_month": "2025-06",
+    "limit_per_label_and_month": 30,
+    "order": "created ascending within each month",
+    "source": "GitHub REST Search API"
+  },
+  "imported_at": "2026-11-26T19:23:42+00:00",
+  "filters": [
+    "issues only (is:issue, pull requests dropped)",
+    "exactly one target label (others excluded in query and checked again)",
+    "unique issue id",
+    "unique cleaned text",
+    "non-empty cleaned title"
+  ],
+  "downloaded_items": 2684,
+  "dropped": {},
+  "rows": 2684,
+  "sample_class_counts": {
+    "Bug": 900,
+    "Feature Request": 900,
+    "Question": 884
+  },
+  "natural_class_counts_in_window": {
+    "Bug": 9769,
+    "Feature Request": 5587,
+    "Question": 1529
+  },
+  "natural_counts_per_month": {
+    "2023-01": {
+      "Bug": 348,
+      "Feature Request": 191,
+      "Question": 64
+    },
+    "2023-02": {
+      "Bug": 354,
+      "Feature Request": 218,
+      "Question": 37
+    },
+    "2023-03": {
+      "Bug": 358,
+      "Feature Request": 233,
+      "Question": 67
+    },
+    "2023-04": {
+      "Bug": 247,
+      "Feature Request": 185,
+      "Question": 51
+    },
+    "2023-05": {
+      "Bug": 326,
+      "Feature Request": 189,
+      "Question": 49
+    },
+    "2023-06": {
+      "Bug": 367,
+      "Feature Request": 208,
+      "Question": 51
+    },
+    "2023-07": {
+      "Bug": 353,
+      "Feature Request": 187,
+      "Question": 47
+    },
+    "2023-08": {
+      "Bug": 310,
+      "Feature Request": 213,
+      "Question": 65
+    },
+    "2023-09": {
+      "Bug": 341,
+      "Feature Request": 181,
+      "Question": 65
+    },
+    "2023-10": {
+      "Bug": 349,
+      "Feature Request": 212,
+      "Question": 67
+    },
+    "2023-11": {
+      "Bug": 367,
+      "Feature Request": 209,
+      "Question": 40
+    },
+    "2023-12": {
+      "Bug": 204,
+      "Feature Request": 172,
+      "Question": 37
+    },
+    "2024-01": {
+      "Bug": 299,
+      "Feature Request": 165,
+      "Question": 68
+    },
+    "2024-02": {
+      "Bug": 323,
+      "Feature Request": 197,
+      "Question": 59
+    },
+    "2024-03": {
+      "Bug": 348,
+      "Feature Request": 200,
+      "Question": 92
+    },
+    "2024-04": {
+      "Bug": 308,
+      "Feature Request": 199,
+      "Question": 66
+    },
+    "2024-05": {
+      "Bug": 278,
+      "Feature Request": 152,
+      "Question": 39
+    },
+    "2024-06": {
+      "Bug": 262,
+      "Feature Request": 175,
+      "Question": 33
+    },
+    "2024-07": {
+      "Bug": 315,
+      "Feature Request": 154,
+      "Question": 58
+    },
+    "2024-08": {
+      "Bug": 362,
+      "Feature Request": 190,
+      "Question": 50
+    },
+    "2024-09": {
+      "Bug": 396,
+      "Feature Request": 186,
+      "Question": 63
+    },
+    "2024-10": {
+      "Bug": 263,
+      "Feature Request": 132,
+      "Question": 70
+    },
+    "2024-11": {
+      "Bug": 305,
+      "Feature Request": 166,
+      "Question": 40
+    },
+    "2024-12": {
+      "Bug": 315,
+      "Feature Request": 141,
+      "Question": 36
+    },
+    "2025-01": {
+      "Bug": 278,
+      "Feature Request": 178,
+      "Question": 42
+    },
+    "2025-02": {
+      "Bug": 429,
+      "Feature Request": 206,
+      "Question": 55
+    },
+    "2025-03": {
+      "Bug": 377,
+      "Feature Request": 203,
+      "Question": 44
+    },
+    "2025-04": {
+      "Bug": 361,
+      "Feature Request": 158,
+      "Question": 23
+    },
+    "2025-05": {
+      "Bug": 245,
+      "Feature Request": 167,
+      "Question": 27
+    },
+    "2025-06": {
+      "Bug": 381,
+      "Feature Request": 220,
+      "Question": 24
+    }
+  },
+  "created_at_range": [
+    "2023-01-01T04:36:06Z",
+    "2025-06-30T05:40:19Z"
+  ],
+  "dataset_sha256": "985a24c8013583c75531c88f9941b38e4cbb22f51b6863ddb1904026802543fa"
+}
