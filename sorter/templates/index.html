@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Issue Sorter</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>GitHub Issue Sorter</h1>
+      <p class="tagline">Get a first triage suggestion for a new issue and see similar issues from the past.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Describe the issue</h2>
+      {% if model_error %}
+        <div class="alert alert-error" role="alert">
+          <strong>The model is not available.</strong>
+          <p>{{ model_error }}</p>
+          <p>Train it once with <code>{{ train_command }}</code> and restart the app.</p>
+        </div>
+      {% endif %}
+      {% if error %}
+        <div class="alert alert-error" role="alert" id="form-error">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('analyze_issue') }}#result-heading">
+        <label for="title">Title <span class="required">(required)</span></label>
+        <input id="title" name="title" type="text" required maxlength="{{ max_title }}"
+               value="{{ title or '' }}" autocomplete="off"
+               placeholder="e.g. Terminal freezes after resizing the panel"
+               {% if error %}aria-describedby="form-error" aria-invalid="true"{% endif %}>
+
+        <label for="body">Description <span class="optional">(optional)</span></label>
+        <textarea id="body" name="body" rows="9"
+                  placeholder="What happened, what did you expect, how can it be reproduced?">{{ body or '' }}</textarea>
+
+        <button type="submit" {% if model_error %}disabled{% endif %}>Analyze issue</button>
+      </form>
+    </section>
+
+    <section class="card results" aria-labelledby="result-heading" aria-live="polite">
+      <h2 id="result-heading">Result</h2>
+      {% if result %}
+        {% if result.category %}
+          <p class="label-caption">Predicted category</p>
+          <p class="prediction cat-{{ result.category|lower|replace(' ', '-') }}">{{ result.category }}</p>
+          <dl class="estimates" aria-label="Model estimates">
+            {% for e in result.estimates %}
+              <div class="estimate">
+                <dt>{{ e.category }}</dt>
+                <dd>
+                  <span class="bar" style="--value: {{ (e.value * 100)|round(1) }}%"></span>
+                  <span class="value">{{ (e.value * 100)|round|int }}%</span>
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+          <p class="hint">Percentages are the model's own estimate, not a checked confidence.</p>
+        {% else %}
+          <div class="alert alert-info" role="status">
+            <strong>No language signal.</strong> None of the words in this issue appear in the training
+            vocabulary, so no category can be suggested. Try describing the problem in English.
+          </div>
+        {% endif %}
+        {% for note in result.notes %}<p class="hint">{{ note }}</p>{% endfor %}
+
+        <h3>Similar issues</h3>
+        {% if result.similar %}
+          <ol class="similar">
+            {% for hit in result.similar %}
+              <li>
+                <a href="{{ hit.url }}" target="_blank" rel="noopener noreferrer">{{ hit.title }}</a>
+                <span class="meta">
+                  <span class="tag cat-{{ hit.category|lower|replace(' ', '-') }}">{{ hit.category }}</span>
+                  <span>text similarity {{ '%.2f'|format(hit.score) }}</span>
+                </span>
+              </li>
+            {% endfor %}
+          </ol>
+          <p class="hint">Found by word overlap (TF-IDF cosine similarity). They may share wording rather than the same cause, and are not verified duplicates.</p>
+        {% else %}
+          <p class="empty">No sufficiently similar historical issue was found.</p>
+        {% endif %}
+      {% else %}
+        <p class="empty">Enter a title and click <strong>Analyze issue</strong>. The app suggests one of
+          <em>Bug</em>, <em>Feature Request</em> or <em>Question</em>.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    {% if source %}
+      <p>Trained on {{ source.train_issues }} public issues from
+        <a href="https://github.com/{{ source.repository }}/issues">{{ source.repository }}</a>
+        created {{ source.train_period[0] }} to {{ source.train_period[1] }}
+        (labels <code>bug</code>, <code>feature-request</code>, <code>*question</code>).
+        Runs locally; nothing is sent to GitHub.</p>
+    {% else %}
+      <p>No dataset loaded.</p>
+    {% endif %}
+  </footer>
+</body>
+</html>
