@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 REPO = "microsoft/vscode"
-LABELS = {"bug": "Bug", "feature-request": "Feature Request", "question": "Question"}
+LABELS = {"bug": "Bug", "feature-request": "Feature Request", "*question": "Question"}
 MONTHS = ["2022-01", "2022-04", "2022-07", "2022-10", "2023-01", "2023-04",
           "2023-07", "2023-10", "2024-01", "2024-04"]
 DATA = Path("data/issues.json")
@@ -69,8 +69,8 @@ def fetch(params):
 def collect(limit):
     for month in MONTHS:
         for label in LABELS:
-            exclude = " ".join("-label:" + other for other in LABELS if other != label)
-            q = f"repo:{REPO} is:issue created:{month}-01..{month}-28 label:{label} {exclude}"
+            exclude = " ".join(f'-label:"{other}"' for other in LABELS if other != label)
+            q = f"repo:{REPO} is:issue created:{month}-01..{month}-28 label:\"{label}\" {exclude}"
             page, remaining = 1, limit
             while remaining:
                 batch = fetch(dict(q=q, sort="created", order="asc", per_page=min(limit, 100), page=page))
