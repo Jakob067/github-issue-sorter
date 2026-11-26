@@ -1,7 +1,14 @@
+# Local environment and secrets
 .venv/
-__pycache__/
-data/
-artifacts/
 .env
 .DS_Store
+
+# Python caches
+__pycache__/
+.pytest_cache/
 *.egg-info/
+
+# Downloaded GitHub data and trained model (rebuild with the documented commands)
+data/
+artifacts/
+*.tmp
