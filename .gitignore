@@ -12,3 +12,6 @@ __pycache__/
 data/
 artifacts/
 *.tmp
+
+# Local editor/agent configuration
+.claude/
